@@ -51,7 +51,8 @@ for (cluster, threads), values in sorted(results.items()):
         "maximum": max(values),
     })
 
-fig, ax = plt.subplots(figsize=(9, 5.5))
+#fig, ax = plt.subplots(figsize=(9, 5.5))
+fig, ax = plt.subplots(figsize=(8, 4))
 
 for cluster in sorted({r["cluster"] for r in summary}):
     rows = sorted(
@@ -129,7 +130,8 @@ ax.set_xticklabels([str(t) for t in ticks])
 ax.set_xlabel("Number of OpenMP threads")
 ax.set_ylabel("STREAM Triad bandwidth (GB/s)")
 ax.set_title("Memory bandwidth scaling on Aire and Calder")
-ax.set_ylim(bottom=0)
+#ax.set_ylim(bottom=0)
+ax.set_ylim(0, 800)
 ax.grid(axis="y", alpha=0.2)
 ax.legend()
 
@@ -194,7 +196,7 @@ ax2.legend()
 ax2.set_ylim(0, 1)
 
 fig2.tight_layout()
-fig2.savefig("stream_variability.png", dpi=250)
+fig2.savefig("stream_variability.png", dpi=300)
 fig2.savefig("stream_variability.svg")
 plt.close(fig2)
 
